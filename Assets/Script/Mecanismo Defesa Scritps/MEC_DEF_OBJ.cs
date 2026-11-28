@@ -115,11 +115,12 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
             dmgContinuo.Inicializar(_dmgRadius,_dmg,_dmgRate);
         }
 
-       // if(tpDef == TipoDefesa.disparoLinear)
-       // {
-       //     torreta = gameObject.AddComponent<MEC_DEF_TORRETA>();
-       //     torreta.Inicializar(_dmg, _shootRadius, _shootRate, _rotSpeed, enemyLayer);
-       // }
+       if(tpDef == TipoDefesa.disparoLinear)
+       {
+            //torreta = gameObject.AddComponent<MEC_DEF_TORRETA>();
+            torreta = gameObject.GetComponent<MEC_DEF_TORRETA>();
+            torreta.Inicializar(_dmg, _shootRadius, _shootRate, _rotSpeed, enemyLayer);
+       }
     }
 
     public void TrocarTransparencia(float _alpha)

@@ -1,8 +1,12 @@
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.UIElements;
 
 public class MEC_DEF_TORRETA : MonoBehaviour
 {
+    [Header("Status")]
+    [SerializeField] private bool ativo;
+    
     [Header("Referencias")]
     [SerializeField] private Transform canoTorreta;
     [SerializeField] private SpriteRenderer canoSprite;
@@ -37,6 +41,7 @@ public class MEC_DEF_TORRETA : MonoBehaviour
     /// </summary>
     public void Inicializar(float _dano, float _alcance, float _fireRate, float _velRotacao, LayerMask _enemyLayer)
     {
+        ativo = true;
         dano = _dano;
         alcance = _alcance;
         fireRate = _fireRate;
@@ -54,7 +59,8 @@ public class MEC_DEF_TORRETA : MonoBehaviour
     }
 
     private void Start()
-    { 
+    {
+        ativo = false;
         rotInicial = canoTorreta.rotation;
     }
 

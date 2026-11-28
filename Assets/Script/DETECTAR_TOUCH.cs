@@ -190,7 +190,9 @@ public class DETECTAR_TOUCH : MonoBehaviour
         {
             foreach (ITouchable t in touchables)
             {
-                t?.DeSelect();
+                CANVAS_MANAGER.Instance.SelectedPainel_STATE(false);
+
+                //t?.DeSelect();
             }
         }
 

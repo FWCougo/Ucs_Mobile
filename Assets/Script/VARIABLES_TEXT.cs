@@ -6,6 +6,7 @@ public class VARIABLES_TEXT : MonoBehaviour
 {
     private TMP_Text text;
     [SerializeField] string textoAdicional;
+    [SerializeField] string textoAdicional_pos;
     [SerializeField] private TipoDeTexto tipo;
 
     private void Awake()
@@ -33,7 +34,7 @@ public class VARIABLES_TEXT : MonoBehaviour
                 break;
         }
 
-        text.text = $"{textoAdicional}{_txt}";
+        text.text = $"{textoAdicional}{_txt}{textoAdicional_pos}";
     }
 }
 
