@@ -114,7 +114,7 @@ namespace FWC
 
             if (muteMusic) return;
 
-            masterMixer.SetFloat("VolumeMusic", musicVol);
+            masterMixer.SetFloat("VolumeMusic", Mathf.Log10(musicVol) * 20);
         }
 
         public void ChangeVolumeSFX(float sfxVol)
@@ -123,7 +123,7 @@ namespace FWC
 
             if (muteSFX) return;
 
-            masterMixer.SetFloat("VolumeSFX", sfxVol);
+            masterMixer.SetFloat("VolumeSFX", Mathf.Log10(sfxVol) * 20);
         }
 
 

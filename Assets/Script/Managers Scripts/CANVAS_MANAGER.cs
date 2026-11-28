@@ -8,6 +8,9 @@ public class CANVAS_MANAGER : MonoBehaviour
 
     private SPAWN_INIMIGO spawn_INIMIGO;
 
+    [Header("BACKGROUNG")]
+    [SerializeField] private GameObject BG;
+
     [Header("LOJA")]
     [SerializeField] TMP_Text store_Parafuso_TXT;
 
@@ -50,6 +53,7 @@ public class CANVAS_MANAGER : MonoBehaviour
 
     private void Start()
     {
+        AtivarBG(true);
         SelectedPainel_STATE(false);
         ActivateLevelButtons();
     }
@@ -222,6 +226,11 @@ public class CANVAS_MANAGER : MonoBehaviour
     }
 
     #endregion
+
+    public void AtivarBG(bool value)
+    {
+        BG.SetActive(value);
+    }
 
     #region REF MENU_MANAGER
     public void TrocarMenu(string _sceneName)

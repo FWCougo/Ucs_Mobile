@@ -17,10 +17,53 @@ AudioMixerGroupController:
   - {fileID: -1625365901616185118}
   - {fileID: -5277824813727865871}
   - {fileID: -5220384081671372900}
+  - {fileID: 1168096801342385020}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &-5828509540594331788
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: b0c66989abf3d96439ad5bfd2cb3a315
+  m_EffectName: Duck Volume
+  m_MixLevel: 80b1f8930f653954e88fabeb8f564e0d
+  m_Parameters:
+  - m_ParameterName: Threshold
+    m_GUID: 0367d28e18112fa4da625aadf87945a2
+  - m_ParameterName: Ratio
+    m_GUID: 88e14b6b19d110d4ab7a4b4fe401cd64
+  - m_ParameterName: Attack Time
+    m_GUID: 8e8c39a0fe4b04243839825eb87781ed
+  - m_ParameterName: Release Time
+    m_GUID: 4d5b6dd05b496734ba6d4e179d61a151
+  - m_ParameterName: Make-up Gain
+    m_GUID: c644aed2a482f0441a2f934d2e5098b8
+  - m_ParameterName: Knee
+    m_GUID: 31577d10c57fd8146bc88fb0ba2f21f0
+  - m_ParameterName: Sidechain Mix
+    m_GUID: cacef970e33b8d84889780dca1878413
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &-5710032422287322314
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 18ca5c2d70f85164a87bd581de717f3e
+  m_EffectName: Receive
+  m_MixLevel: b5440ea4d49501e40a803f88fd953dc5
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &-5277824813727865871
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -210,3 +253,61 @@ AudioMixerSnapshotController:
     ab1b035c2cb9b27459e462858ca55eb8: 10
     252331dc8686ae949985d0f1f6756727: 10
   m_TransitionOverrides: {}
+--- !u!244 &1161890423991887053
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 66fdbe2b049e3b84691eb2cc44239fa8
+  m_EffectName: Highpass Simple
+  m_MixLevel: 2c456f66486b8bc479853dcd298d8c05
+  m_Parameters:
+  - m_ParameterName: Cutoff freq
+    m_GUID: 44d05e8ebcb2ad4409565eec38effa64
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &1168096801342385020
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: aa3477e4a3b82c44b8a0c72de85cc1e0
+  m_EffectName: Duck Volume
+  m_MixLevel: 425c2e595433a574a8eb30618b68aaa0
+  m_Parameters:
+  - m_ParameterName: Threshold
+    m_GUID: 49c57bb42c0f12f47bc60d24e5fb6975
+  - m_ParameterName: Ratio
+    m_GUID: b135544b9aa6fa640b884d2e5827e001
+  - m_ParameterName: Attack Time
+    m_GUID: b27dbd21c546c01409e470ade520d06f
+  - m_ParameterName: Release Time
+    m_GUID: dece1f80f51a2534e9a271dd3b85c3f6
+  - m_ParameterName: Make-up Gain
+    m_GUID: 0e88609edc481a2449e9287cc43f388a
+  - m_ParameterName: Knee
+    m_GUID: a50549d9d32a74f45825ea9dc6264ec6
+  - m_ParameterName: Sidechain Mix
+    m_GUID: f012dc634b9c30a4781af138c1c5da78
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &6123105957982014627
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 8f9dfe026760a7045b2db4d2ad459bbf
+  m_EffectName: Receive
+  m_MixLevel: 47ddbf500427aea4682f0dd86a7e1155
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0

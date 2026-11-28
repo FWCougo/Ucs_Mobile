@@ -393,6 +393,8 @@ public class GAME_MANAGER : MonoBehaviour
 
     private IEnumerator LoadGameScene(int _lv)
     {
+        CANVAS_MANAGER.Instance.AtivarBG(false);
+
         Time.timeScale = 1;
 
         if (selectedLevel != 0)

@@ -8,8 +8,13 @@ namespace FWC
 
         [SerializeField] float scaleChange = 1.1f;
 
-        [SerializeField] AudioSource source;
+        private AudioSource source;
 
+
+        private void Start()
+        {
+            source = SoundManager.Instance.source_SFX;
+        }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
