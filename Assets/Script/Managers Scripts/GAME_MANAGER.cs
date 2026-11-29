@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine.SceneManagement;
 using TMPro;
 using UnityEngine.AI;
+using FWC;
 
 public class GAME_MANAGER : MonoBehaviour
 {
@@ -365,6 +366,13 @@ public class GAME_MANAGER : MonoBehaviour
         }
     }
 
+    public void PERDER()
+    {
+        MENU_MANAGER.Instance.OpenMenu("GAMEOVER_MENU");
+       // SoundManager.Instance.
+    }
+
+
     private float PontuacaoDoNivel()
     {
         float _pontuacaoTotal = levels_SO[selectedLevel].levelParafusosRecompensa;
@@ -393,6 +401,8 @@ public class GAME_MANAGER : MonoBehaviour
 
     private IEnumerator LoadGameScene(int _lv)
     {
+        SoundManager.Instance.PlayMusic("GAME_MUSIC");
+
         CANVAS_MANAGER.Instance.AtivarBG(false);
 
         Time.timeScale = 1;

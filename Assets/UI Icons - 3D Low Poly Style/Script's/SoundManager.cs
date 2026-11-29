@@ -1,6 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
+using AYellowpaper.SerializedCollections;
+using static AYellowpaper.SerializedCollections.SerializedDictionarySample;
+
 
 namespace FWC
 {
@@ -33,7 +37,10 @@ namespace FWC
         //Armazenar áudios como .mp4 .ogg
 
         public AudioClip[] clip_SFX; //efeitos sonoros
-        public AudioClip[] clip_Music; //música
+        AudioClip[] clip_Music; //música
+
+        [SerializedDictionary("MUSIC_ID", "AUDIO CLIP")]
+        public SerializedDictionary<string, AudioClip> musics;
 
         //Armazenar Audio Sources da cena
 
@@ -48,8 +55,10 @@ namespace FWC
 
         private void Start()
         {        
-            source_Music.volume = volume_music;            
-            source_SFX.volume = volume_sfx;            
+            source_Music.volume = volume_music;
+            source_SFX.volume = volume_sfx;
+
+            PlayMusic("MENU_MUSIC");
         }
 
         public void PlaySFX(AudioClip clip)
@@ -74,7 +83,17 @@ namespace FWC
             source_Music.clip = clip_Music[i];
             source_Music.PlayOneShot(source_Music.clip);
         }
-   
+
+        public void PlayMusic(string musicID)
+        {
+            source_Music.Stop();
+
+            AudioClip clip = musics[musicID];
+
+            source_Music.clip = clip;
+            source_Music.PlayOneShot(clip);
+        }
+
 
         public void MuteMusic()
         {

@@ -16,7 +16,7 @@ public class CASA : RECEIVE_DMG, ITouchable
 
     protected override void Morrer()
     {
-        MENU_MANAGER.Instance.OpenMenu("GAMEOVER_MENU");
+        GAME_MANAGER.Instance.PERDER();
         base.Morrer();
     }
 

@@ -1971,6 +1971,26 @@ PrefabInstance:
       propertyPath: 'clip_SFX.Array.data[0]'
       value: 
       objectReference: {fileID: 8300000, guid: a7971b35534c9784d8a89dc98404ab1a, type: 3}
+    - target: {fileID: 7278526206904832351, guid: 0eb55e459bc08c14f85f98d3fbd11c17, type: 3}
+      propertyPath: musics._serializedList.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7278526206904832351, guid: 0eb55e459bc08c14f85f98d3fbd11c17, type: 3}
+      propertyPath: musics._serializedList.Array.data[0].Key
+      value: MENU_MUSIC
+      objectReference: {fileID: 0}
+    - target: {fileID: 7278526206904832351, guid: 0eb55e459bc08c14f85f98d3fbd11c17, type: 3}
+      propertyPath: musics._serializedList.Array.data[1].Key
+      value: GAME_MUSIC
+      objectReference: {fileID: 0}
+    - target: {fileID: 7278526206904832351, guid: 0eb55e459bc08c14f85f98d3fbd11c17, type: 3}
+      propertyPath: musics._serializedList.Array.data[0].Value
+      value: 
+      objectReference: {fileID: 8300000, guid: 88d821fcb7153d2488b4684f497c92a9, type: 3}
+    - target: {fileID: 7278526206904832351, guid: 0eb55e459bc08c14f85f98d3fbd11c17, type: 3}
+      propertyPath: musics._serializedList.Array.data[1].Value
+      value: 
+      objectReference: {fileID: 8300000, guid: bf7ad9e4388c8d9468124976265c9399, type: 3}
     - target: {fileID: 7846647875340933856, guid: 0eb55e459bc08c14f85f98d3fbd11c17, type: 3}
       propertyPath: m_Name
       value: SoundManager
