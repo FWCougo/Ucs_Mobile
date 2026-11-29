@@ -82,6 +82,8 @@ public class MEC_DEF_CANVA : MonoBehaviour
         }
     }
 
+
+
     public void AtivaCanva(bool value)
     {
         canvaLigado=value;

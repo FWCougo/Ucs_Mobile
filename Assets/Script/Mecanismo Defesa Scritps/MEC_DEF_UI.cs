@@ -166,7 +166,9 @@ public class MEC_DEF_UI : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDr
 
         if (VerificaSePodePosicionar())
         {
-            mecDef_OBJ.AtivaCanva(true);
+            CANVAS_MANAGER.Instance.SelectedPainel_STATE(mecDef_OBJ);
+            CANVAS_MANAGER.Instance.AtivarMovimentacao();
+            CANVAS_MANAGER.Instance.AtivaPainelPosicionar();
         }
         else
         {

@@ -194,12 +194,6 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
         posicionado = true;
 
         podeArrastar = false;
-
-
-        if (comprado) return;
-
-        Comprar();
-
     }
 
     public void Comprar()
@@ -300,8 +294,17 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
 
     public void FinalizarMovimentacao()
     {
+        if (comprado)
+        {
+            GAME_MANAGER.Instance.RemoveCoins(25);
+        }
+        else
+        {
+            Comprar();
+        }
+
         Posicionar();
-        GAME_MANAGER.Instance.RemoveCoins(25);
+        
     }
 
     public void CancelarMovimento()

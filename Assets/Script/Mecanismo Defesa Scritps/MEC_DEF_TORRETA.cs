@@ -24,6 +24,14 @@ public class MEC_DEF_TORRETA : MonoBehaviour
     [SerializeField] private float dano = 0.1f;
     [SerializeField] private float fireRate = 0.5f;
 
+    [Header("Efeito de Disparo")]
+    [SerializeField] private float duracaoDisparo = 0.3f;
+
+    [Header("Projetil")]
+    [SerializeField] private PROJECTILE_DATA projetilData;
+    [SerializeField] private Transform pontoDisparo;
+    [SerializeField] private float velocidadeProjetil = 12f;
+
     [Header("Debug")]
     [SerializeField] private bool drawGizmos = false;
 
@@ -156,15 +164,33 @@ public class MEC_DEF_TORRETA : MonoBehaviour
         );
     }
 
+
+
     private void Atirar()
     {
+        if (projetilData == null || inimigoAtual == null)
+            return;
+
+        if (pontoDisparo == null)
+            return;
+
         AnimacaoDeTiro();
 
-        if (inimigoAtual.TryGetComponent(out IDamageable _damageable))
-        {
-            _damageable.ReceberDano(dano);
-        }
+        Vector3 _direcao = (
+            inimigoAtual.transform.position - pontoDisparo.position
+        ).normalized;
+
+        Quaternion _rotacao = Quaternion.LookRotation(_direcao);
+
+        PROJECTILE_MANAGER.Instance.ObterProjetil(
+            projetilData,
+            pontoDisparo.position,
+            _rotacao,
+            inimigoAtual.transform,
+            dano
+        );
     }
+
 
 #if UNITY_EDITOR
 

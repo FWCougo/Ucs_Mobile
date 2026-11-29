@@ -216,6 +216,8 @@ public class CANVAS_MANAGER : MonoBehaviour
         action_TXT.text = $"Place it here?";
         selectedOBJ_cost_TXT.text = "";
 
+        selected_MecDefOBJ.AtivarMovimentacao(true);
+
         selectedOBJ_confirmAction_BTN.onClick.RemoveAllListeners();
         selectedOBJ_confirmAction_BTN.onClick.AddListener(Posicionar);
     }

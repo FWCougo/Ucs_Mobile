@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -25,6 +26,8 @@ public class MOVIMENTAR_CAMERA : MonoBehaviour
     [SerializeField] private float perspectivePanDistance = 10f;
 
     [Header("Zoom (2 dedos)")]
+    [Range(0f, 100f)]
+    [SerializeField] private float zoom;
     [SerializeField] private float zoomSpeed = 0.01f;
     [SerializeField] private float minZoom = 2f;   // Ortho: orthographicSize | Perspectiva: FOV
     [SerializeField] private float maxZoom = 20f;  // Para perspectiva, use por ex. min 20 e max 80
@@ -81,6 +84,19 @@ public class MOVIMENTAR_CAMERA : MonoBehaviour
                 !fingersBlockedByUI.Contains(t1.fingerId))
                 HandlePinchZoom(t0, t1);
         }
+    }
+
+    private float GetCurrentZoom()
+    {
+        return cam.orthographic ? cam.orthographicSize : cam.fieldOfView;
+    }
+
+    private void AplicarZoom(float _value)
+    {
+        if (cam.orthographic)
+            cam.orthographicSize = _value;
+        else
+            cam.fieldOfView = _value;
     }
 
     // ------------------------------------------------------------ UI CHECK
@@ -193,30 +209,19 @@ public class MOVIMENTAR_CAMERA : MonoBehaviour
     // --------------------------------------------------------------- ZOOM
     private void HandlePinchZoom(Touch t0, Touch t1)
     {
-        // Posições dos dedos no frame anterior
         Vector2 prev0 = t0.position - t0.deltaPosition;
         Vector2 prev1 = t1.position - t1.deltaPosition;
 
         float prevDistance = (prev0 - prev1).magnitude;
         float currentDistance = (t0.position - t1.position).magnitude;
 
-        // Positivo = dedos se afastando (zoom in) | Negativo = dedos se aproximando (zoom out)
         float difference = currentDistance - prevDistance;
 
-        if (cam.orthographic)
-        {
-            // Ortho: tamanho MENOR = mais zoom
-            cam.orthographicSize = Mathf.Clamp(
-                cam.orthographicSize - difference * zoomSpeed,
-                minZoom, maxZoom);
-        }
-        else
-        {
-            // Perspectiva: FOV MENOR = mais zoom
-            cam.fieldOfView = Mathf.Clamp(
-                cam.fieldOfView - difference * zoomSpeed,
-                minZoom, maxZoom);
-        }
+        float _zoom = GetCurrentZoom() - difference * zoomSpeed;
+
+        _zoom = Mathf.Clamp(_zoom, minZoom, maxZoom);
+
+        AplicarZoom(_zoom);
 
         ClampPosition();
     }

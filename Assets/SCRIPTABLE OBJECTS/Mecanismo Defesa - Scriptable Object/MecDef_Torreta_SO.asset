@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MecDef_Torreta_SO
   m_EditorClassIdentifier: Assembly-CSharp::MEC_DEF_SO
   mecDefs:
-  - name: Tourete Lv.1
+  - name: Torret Lv.1
     cost: 100
     costUpgrade: 0
     hp: 10
@@ -27,14 +27,14 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 8
     tpDefesa: 1
-    dmg: 0.3
+    dmg: 0.5
     dmgRate: 0.5
     dmgRadius: 0
     shootRate: 0.5
     shootRadius: 2
     rotationSpeed: 180
     speedModifier: 0.25
-  - name: Tourete Lv.1
+  - name: Torret Lv.2
     cost: 100
     costUpgrade: 400
     hp: 10
@@ -48,7 +48,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 8
     tpDefesa: 1
-    dmg: 0.4
+    dmg: 0.75
     dmgRate: 0.5
     dmgRadius: 0
     shootRate: 0.25

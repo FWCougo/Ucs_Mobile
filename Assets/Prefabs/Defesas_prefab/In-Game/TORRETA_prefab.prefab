@@ -117,7 +117,7 @@ Transform:
   m_GameObject: {fileID: 2923586916936481039}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.62000006}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -281,6 +281,7 @@ MonoBehaviour:
   lv: 0
   comprado: 0
   podeArrastar: 0
+  posAntiga: {x: 0, y: 0, z: 0}
   mecDef_Canva: {fileID: 1121197079503610957}
   areaDeEfeito_GO: {fileID: 4324368442436031750}
   placeRadius: 0
@@ -314,6 +315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef05eafbc90975745b6f225820a0180d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MEC_DEF_TORRETA
+  ativo: 0
   canoTorreta: {fileID: 8148088217948414755}
   canoSprite: {fileID: 617795889493863100}
   enemyLayer:
@@ -325,6 +327,10 @@ MonoBehaviour:
   anguloTolerancia: 5
   dano: 0.5
   fireRate: 0.5
+  duracaoDisparo: 0.3
+  projetilData: {fileID: 11400000, guid: 766b307b48cf3984eb9a2506a9c32b5e, type: 2}
+  pontoDisparo: {fileID: 5219415103096642452}
+  velocidadeProjetil: 12
   drawGizmos: 1
 --- !u!1 &4324368442436031750
 GameObject:
@@ -442,13 +448,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4790619893451395967}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6427876, y: -0, z: -0, w: 0.7660445}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.53729963, y: 0, z: 0, w: 0.8433915}
+  m_LocalPosition: {x: 0, y: 0, z: -0.62}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3568038592381318596}
-  m_LocalEulerAnglesHint: {x: 80, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 65, y: 0, z: 0}
 --- !u!212 &7188078587084166280
 SpriteRenderer:
   serializedVersion: 2
@@ -508,6 +514,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &4948721140643457271
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5219415103096642452}
+  m_Layer: 7
+  m_Name: ponto_disparo
+  m_TagString: Untagged
+  m_Icon: {fileID: 6519382022992737161, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5219415103096642452
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4948721140643457271}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0.63}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8148088217948414755}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4987124007557202400
 GameObject:
   m_ObjectHideFlags: 0
@@ -660,11 +697,12 @@ Transform:
   m_GameObject: {fileID: 6957328403850998434}
   serializedVersion: 2
   m_LocalRotation: {x: -0.08715578, y: 0, z: 0, w: 0.9961947}
-  m_LocalPosition: {x: 0, y: 0.007, z: 0.053}
+  m_LocalPosition: {x: 0, y: 0.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7032116817386810006}
+  - {fileID: 5219415103096642452}
   m_Father: {fileID: 3568038592381318596}
   m_LocalEulerAnglesHint: {x: -10, y: 0, z: 0}
 --- !u!1001 &7666417701227518682
