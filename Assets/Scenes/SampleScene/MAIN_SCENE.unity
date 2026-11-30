@@ -812,7 +812,7 @@ GameObject:
   m_Component:
   - component: {fileID: 691948051}
   m_Layer: 0
-  m_Name: VFX -------------------------------
+  m_Name: VFX ---------------------------------
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3232,7 +3232,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 438897392303252441, guid: 0843c85007fcb3f41a25d25ac7a1b8ef, type: 3}
       propertyPath: m_Name
-      value: CANVAS ---------------------------------
+      value: CANVAS -----------------------------------
       objectReference: {fileID: 0}
     - target: {fileID: 438897392303252441, guid: 0843c85007fcb3f41a25d25ac7a1b8ef, type: 3}
       propertyPath: m_IsActive

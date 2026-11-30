@@ -81,7 +81,7 @@ public class INIMIGO : RECEIVE_DMG
         if (obstacleFound)
         {
             viuObstaculo = true;
-            AlterarVelocidade(0);
+            //AlterarVelocidade(0);
             return;
         }
         else if (walkableFound)

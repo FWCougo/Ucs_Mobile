@@ -90,6 +90,7 @@ namespace FWC
 
             AudioClip clip = musics[musicID];
 
+            source_Music.loop = true;
             source_Music.clip = clip;
             source_Music.PlayOneShot(clip);
         }

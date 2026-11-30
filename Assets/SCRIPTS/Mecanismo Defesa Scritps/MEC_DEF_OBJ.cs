@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
+using static UnityEngine.Rendering.DebugUI;
 
 public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHandler
 {
@@ -70,6 +71,11 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     private void AtivarColisoes(bool value)
     {
         if(col!=null) col.enabled = value;
+        if (obstacle != null) obstacle.enabled = value;
+    }
+
+    private void AtivarNavMeshObstacle(bool value)
+    {
         if (obstacle != null) obstacle.enabled = value;
     }
 
@@ -182,6 +188,8 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     public void Posicionar()
     {
         posAntiga = transform.position;
+        
+        AtivarNavMeshObstacle(true);
 
         TrocarCorSprite(Color.white);
 
@@ -234,9 +242,10 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     public void AtivarMovimentacao(bool value)
     {
         posAntiga = transform.position;
-        posicionado = false;
+        AtivarNavMeshObstacle(!value);
+        posicionado = !value;
         podeArrastar = value;
-        arrowSprite.gameObject.SetActive(true);
+        arrowSprite.gameObject.SetActive(value);
         TrocarLayerIDSprite(10);
     }
 
@@ -280,6 +289,8 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (!podeArrastar) return;
+
         MOVIMENTAR_CAMERA.canMoveCamera = true;
 
         if (VerificaSePodePosicionar())
