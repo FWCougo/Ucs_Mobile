@@ -8,14 +8,15 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
 {
     [SerializeField] private MEC_DEF_SO mecDef_SO;
     [SerializeField] private MEC_DEF_SERIALIZED mecDef_Serial;
+
     public MEC_DEF_SERIALIZED MecDef_Serial
     {
         get { return mecDef_Serial; }
     }
 
     [SerializeField] private SpriteRenderer mainSprite;
+    [SerializeField] private SpriteRenderer outlineSprite;
     [SerializeField] private SpriteRenderer mainShadowSprite;
-    [SerializeField] private SpriteRenderer arrowSprite;
     [SerializeField] public int lv;
 
     Vector3 worldPos;
@@ -27,6 +28,11 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
 
     [SerializeField] Vector3 posAntiga;
 
+    [Header("OUTLINE")]
+    [SerializeField] private tipoOutline tpOutline;
+    [SerializeField] private SpriteRenderer[] outlineMaterials;
+    [SerializeField] private Material spriteDefault_MAT, outline_MAT;
+
     [Header("Offset")]
     private float offsetZ = 1f;
 
@@ -37,7 +43,7 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     private RECEIVE_DMG receiveDMG;
     private DMG_CONTINUO dmgContinuo;
     private MEC_DEF_TORRETA torreta;
-    [SerializeField] private GameObject areaDeEfeito_GO;
+    [SerializeField] private SpriteRenderer areaDeEfeitoSprite;
 
     [SerializeField] private float placeRadius;
     private bool posicionado = false;
@@ -53,12 +59,13 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     }
 
     private void Start(){
-        AtivarColisoes(false);
+        AtivarColisoes(true);
+        AtivarNavMeshObstacle(false);
         AtivarAreaDeEfeito(true);
         AtivaCanva(false);
+        AtivarOutline(true);
         posicionado = false;
         comprado = false;
-        arrowSprite.gameObject.SetActive(false);
     }
 
 #if UNITY_EDITOR
@@ -71,7 +78,7 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     private void AtivarColisoes(bool value)
     {
         if(col!=null) col.enabled = value;
-        if (obstacle != null) obstacle.enabled = value;
+        //if (obstacle != null) obstacle.enabled = value;
     }
 
     private void AtivarNavMeshObstacle(bool value)
@@ -81,7 +88,7 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
 
     private void AtivarAreaDeEfeito(bool value)
     {
-        if(areaDeEfeito_GO!=null) areaDeEfeito_GO.SetActive(value);
+        if(areaDeEfeitoSprite!=null) areaDeEfeitoSprite.gameObject.SetActive(value);
     }
 
     public void ReceberConfiguracoes(MEC_DEF_SO _mecDefSO, int _lv)
@@ -89,6 +96,7 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
         mecDef_SO = _mecDefSO;
         mecDef_Serial = _mecDefSO.mecDefs[_lv];
         mainSprite.sprite = mecDef_Serial.sprite;
+        if(outlineSprite != null) outlineSprite.sprite = mecDef_Serial.sprite;
         mainShadowSprite.sprite = mecDef_Serial.sprite;
         //lv = _lv;
     }
@@ -96,6 +104,7 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     public void Inicializar(){
 
         AtivarColisoes(true);
+        AtivarNavMeshObstacle(true);
         AtivarAreaDeEfeito(false);     
 
         placeRadius = mecDef_Serial.placeRadius;       
@@ -128,6 +137,29 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
             torreta.Inicializar(_dmg, _shootRadius, _shootRate, _rotSpeed, enemyLayer);
        }
     }
+    public void AtivarOutline(bool value)
+    {
+        if(tpOutline == tipoOutline.tipo1)
+        {
+            if(outlineSprite!=null)
+                outlineSprite.gameObject.SetActive(value);
+        }
+        else
+        {
+            Material _m;
+
+            if (value)
+                _m = outline_MAT; 
+            else 
+                _m = spriteDefault_MAT;
+
+            foreach(SpriteRenderer _spriteRenderer in outlineMaterials)
+            {
+                if(_spriteRenderer != null)
+                    _spriteRenderer.material = _m; 
+            }
+        }
+    }
 
     public void TrocarTransparencia(float _alpha)
     {
@@ -147,10 +179,12 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
         if(!_pode)
         {
            TrocarCorSprite(Color.red);
+            TrocarCorOutline(Color.red);
         }
         else
         {
             TrocarCorSprite(Color.forestGreen);
+            TrocarCorOutline(Color.white);
         }
     }
 
@@ -172,6 +206,29 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     public void TrocarCorSprite(Color _color)
     {
         mainSprite.color =_color;
+        if (areaDeEfeitoSprite != null)
+        {
+            _color.a = 0.33f;
+            areaDeEfeitoSprite.color = _color;
+        }
+
+        
+    }
+
+    public void TrocarCorOutline(Color _color)
+    {
+        if(tpOutline == tipoOutline.tipo1)
+        {
+            outlineSprite.color = _color;
+        }
+        else
+        {
+            foreach (SpriteRenderer _spriteRenderer in outlineMaterials)
+            {
+                _spriteRenderer.material.color = _color;
+            }
+        }
+
     }
 
     public void TrocarLayerIDSprite(int _layer)
@@ -192,13 +249,16 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
         AtivarNavMeshObstacle(true);
 
         TrocarCorSprite(Color.white);
+        TrocarCorOutline(Color.white);
 
-        arrowSprite.gameObject.SetActive(false);
+        AtivarOutline(false);
 
         TrocarLayerIDSprite(0);
 
         MEC_DEF_MANAGER.Instance.AtivarPainelDosMecanismos(true);
-        
+
+        AtivarOutline(false);
+
         posicionado = true;
 
         podeArrastar = false;
@@ -210,6 +270,7 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
 
         int _cost = mecDef_Serial.cost;
         GAME_MANAGER.Instance.RemoveCoins(_cost);
+        MEC_DEF_MANAGER.Instance.AtivaBotoesDasDefesas();
 
         Inicializar();
     }
@@ -217,11 +278,13 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     public void Vender(int _preco)
     {
         GAME_MANAGER.Instance.AddCoins(_preco);
+        MEC_DEF_MANAGER.Instance.AtivaBotoesDasDefesas();
         Destroy(gameObject);
     }
 
-    public void Upgrade()
+    public void Upgrade(int _cost)
     {
+        GAME_MANAGER.Instance.RemoveCoins(_cost);
         lv++;
         ReceberConfiguracoes(mecDef_SO, lv);
         Inicializar();
@@ -235,7 +298,7 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
     public void OnTouched(Vector3 worldPoint)
     {
         if (!posicionado) return;
-
+        AtivarOutline(true);
         CANVAS_MANAGER.Instance.SelectedPainel_STATE(this);
     }
 
@@ -245,7 +308,7 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
         AtivarNavMeshObstacle(!value);
         posicionado = !value;
         podeArrastar = value;
-        arrowSprite.gameObject.SetActive(value);
+        AtivarOutline(value);
         TrocarLayerIDSprite(10);
     }
 
@@ -283,7 +346,7 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
             PodePosicionar(false);
         }
 
-        TrocarTransparencia(0.5f);
+        ;// TrocarTransparencia(0.9f);
         
     }
 
@@ -326,6 +389,18 @@ public class MEC_DEF_OBJ : MonoBehaviour, ITouchable, IDragHandler, IEndDragHand
 
     public void DeSelect()
     {
-        AtivaCanva(false);
+        if (podeArrastar) 
+        {
+            CANVAS_MANAGER.Instance.SelectedPainel_STATE(this);
+        }
+        else
+        {
+            AtivarOutline(false);
+            AtivaCanva(false);
+        }
+        
     }
 }
+
+
+public enum tipoOutline { tipo1, tipo2 };

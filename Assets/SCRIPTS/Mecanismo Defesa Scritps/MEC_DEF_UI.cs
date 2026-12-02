@@ -17,6 +17,7 @@ public class MEC_DEF_UI : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDr
     [SerializeField] private int lv = 1;
 
     [Header("Cost")]
+    public int cost;
     [SerializeField] private TMP_Text cost_TXT;
 
     [Header("Offset")]
@@ -69,11 +70,25 @@ public class MEC_DEF_UI : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDr
         canvasGroup.alpha = _alpha;
     }
 
+    public void Ativar()
+    {
+        canvasGroup.blocksRaycasts = true;
+        canvasGroup.interactable = true;
+        canvasGroup.alpha = 1;
+    }
+
+    public void Desativar()
+    {
+        canvasGroup.blocksRaycasts=false;
+        canvasGroup.interactable = false;
+        canvasGroup.alpha = 0.25f;
+    }
+
     void UpdateCostUI()
     {
-        int _cost = mecDef_SO.mecDefs[lv - 1].cost;
+        cost = mecDef_SO.mecDefs[lv - 1].cost;
 
-        cost_TXT.text = _cost.ToString();
+        cost_TXT.text = cost.ToString();
     }
 
     MEC_DEF_OBJ InstanciarPrefab(Vector3 _posiiton)
@@ -118,7 +133,6 @@ public class MEC_DEF_UI : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDr
     bool TemDinheiroSuficiente()
     {
         int _custo = mecDef_SO.mecDefs[lv - 1].cost;
-
         return GAME_MANAGER.Instance.ChecarSeTemDinheiro(_custo);
     }
 
@@ -126,6 +140,8 @@ public class MEC_DEF_UI : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDr
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (!TemDinheiroSuficiente()) return;
+
+        DETECTAR_TOUCH.Instance.DeselectAllTouchables();
 
         worldPos = GetWorldPoint(eventData.position);
         worldPos.y = 0;
@@ -156,7 +172,7 @@ public class MEC_DEF_UI : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDr
                 mecDef_OBJ.PodePosicionar(false);
             }
 
-            mecDef_OBJ.TrocarTransparencia(0.5f);
+           // mecDef_OBJ.TrocarTransparencia(0.9f);
         }
     }
 
@@ -169,6 +185,7 @@ public class MEC_DEF_UI : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDr
             CANVAS_MANAGER.Instance.SelectedPainel_STATE(mecDef_OBJ);
             CANVAS_MANAGER.Instance.AtivarMovimentacao();
             CANVAS_MANAGER.Instance.AtivaPainelPosicionar();
+            CANVAS_MANAGER.Instance.negateButtonEqualsCancel();
         }
         else
         {

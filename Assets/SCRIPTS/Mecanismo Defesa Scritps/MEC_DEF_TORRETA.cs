@@ -74,6 +74,8 @@ public class MEC_DEF_TORRETA : MonoBehaviour
 
     private void Update()
     {
+        if (!ativo) return;
+
         if (Time.time >= proximaBusca)
         {
             proximaBusca = Time.time + taxaBusca;

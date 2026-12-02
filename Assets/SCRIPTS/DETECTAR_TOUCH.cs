@@ -52,8 +52,15 @@ public class DETECTAR_TOUCH : MonoBehaviour
     private readonly List<RaycastResult> uiResults = new List<RaycastResult>();
     private PointerEventData pointerData;
 
+    public static DETECTAR_TOUCH Instance;
+
     private void Awake()
     {
+        if(Instance == null)
+            Instance = this;
+        else
+            Destroy(this.gameObject);
+
         if (targetCamera == null)
             targetCamera = Camera.main;
     }
@@ -186,15 +193,7 @@ public class DETECTAR_TOUCH : MonoBehaviour
 
         Ray ray = targetCamera.ScreenPointToRay(screenPosition);
 
-        if(touchables.Count > 0)
-        {
-            foreach (ITouchable t in touchables)
-            {
-                CANVAS_MANAGER.Instance.SelectedPainel_STATE(false);
-
-                //t?.DeSelect();
-            }
-        }
+        DeselectAllTouchables();
 
         // 3D
         if (detect3D &&
@@ -248,5 +247,20 @@ public class DETECTAR_TOUCH : MonoBehaviour
         }
 
         return false;
+    }
+
+
+    //Deselect Touchables -------------------------------------------
+    public void DeselectAllTouchables()
+    {
+        if (touchables.Count > 0)
+        {
+            foreach (ITouchable t in touchables)
+            {
+                CANVAS_MANAGER.Instance.SelectedPainel_STATE(false);
+
+                t?.DeSelect();
+            }
+        }
     }
 }

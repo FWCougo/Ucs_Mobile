@@ -7,7 +7,7 @@ public class MEC_DEF_MANAGER : MonoBehaviour
     public static MEC_DEF_MANAGER Instance;
     [SerializeField] private Transform MecDef_Conteiner;
     [SerializeField] private CanvasGroup mecDefs_canvasGroup;
-    [SerializeField] private MEC_DEF_UI mecDefUI;
+    [SerializeField] private MEC_DEF_UI[] mecDefUI;
 
    // [SerializeField] private List<MEC_DEF_OBJ> mecDefs_Posicionados = new List<MEC_DEF_OBJ>();
 
@@ -21,6 +21,20 @@ public class MEC_DEF_MANAGER : MonoBehaviour
     private void Start()
     {
         FadeMecDef_CG(1);
+    }
+
+    public void AtivaBotoesDasDefesas()
+    {
+        foreach(MEC_DEF_UI _mecDefUI in mecDefUI)
+        {
+            if (_mecDefUI.cost > GAME_MANAGER.Instance.Coins) { 
+                _mecDefUI.Desativar();
+            }
+            else
+            {
+                _mecDefUI.Ativar();
+            }
+        }
     }
 
     public void AtivarPainelDosMecanismos(bool _value)

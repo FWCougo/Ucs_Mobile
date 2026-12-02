@@ -12,13 +12,22 @@ public class LOJA_MECDEF_BTN : MonoBehaviour
     [SerializeField] private Image main_IMG;
     [SerializeField] private MEC_DEF_SO mecDef_SO;
 
+    public MEC_DEF_SO MecDef_SO { get { return mecDef_SO; } }
+
     private void OnEnable()
+    {
+        AtualizarInfo();
+        EnviarParaLoja();
+    }
+
+    public void AtualizarInfo()
     {
         PegarLevel();
         AtivarEstrelas();
         SetarNome();
         SetarIMG();
     }
+
     private void PegarLevel()
     {
         switch (mecDef_SO.mecDefs[0].tpDefesa)
@@ -49,6 +58,12 @@ public class LOJA_MECDEF_BTN : MonoBehaviour
     {
         for (int i = 0; i < stars_IMG.Length; i++)
         {
+            if(i >= mecDef_SO.mecDefs.Length)
+            {
+                stars_IMG[i].gameObject.SetActive(false);
+                continue;
+            }
+
             if (i <= currentLevel)
                 stars_IMG[i].color = Color.yellow;
             else

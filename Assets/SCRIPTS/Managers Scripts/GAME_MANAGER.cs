@@ -39,9 +39,11 @@ public class GAME_MANAGER : MonoBehaviour
             coins = value;
             UpdateCoinTXT();
             SalvarMoedas();
+            MEC_DEF_MANAGER.Instance.AtivaBotoesDasDefesas();
         }
     }
     [SerializeField] private TMP_Text coins_TXT;
+    
 
     [SerializeField] private int coinsSpent = 0;
     public int CoinsSpent
@@ -54,6 +56,7 @@ public class GAME_MANAGER : MonoBehaviour
     }
 
     [Header("PARAFUSOS")]
+    [SerializeField] private GameObject parafuso_GO;
     [SerializeField] private int parafusos = 0;
     public int Parafusos
     {
@@ -160,7 +163,8 @@ public class GAME_MANAGER : MonoBehaviour
     }
 
     private void Start()
-    {        
+    {
+        parafuso_GO.SetActive(true);
         UpdateCoinTXT();
     }
 
@@ -396,6 +400,7 @@ public class GAME_MANAGER : MonoBehaviour
 
     public void StartGame(int _lv)
     {
+        parafuso_GO.SetActive(false);
         StartCoroutine(LoadGameScene(_lv));
     }
 
@@ -468,7 +473,7 @@ public class GAME_MANAGER : MonoBehaviour
 
         PlayerPrefs.SetInt("UNLOCKED_LEVELS", 1);
 
-        PlayerPrefs.SetInt("TOTAL_PARAFUSOS", 0);
+        PlayerPrefs.SetInt("TOTAL_PARAFUSOS", 600);
 
         PlayerPrefs.SetInt("TOTAL_MOEDAS", 0);
 
@@ -476,5 +481,7 @@ public class GAME_MANAGER : MonoBehaviour
         CarregarLevel();
         CarregarMoedas();
         CarregarParafusos();
+
+        CANVAS_MANAGER.Instance.TrocarParafusoTxt();
     }
 }

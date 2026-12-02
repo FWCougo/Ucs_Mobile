@@ -28,6 +28,7 @@ public class CANVAS_MANAGER : MonoBehaviour
     [SerializeField] private int custo;
     [SerializeField] private Image selectedOBJ_Image;
     [SerializeField] private Button selectedOBJ_confirmAction_BTN;
+    [SerializeField] private Button selectedOBJ_negateAction_BTN;
 
     [Header("FASES")]
     [SerializeField] private Button[] levelBTNs;
@@ -85,20 +86,63 @@ public class CANVAS_MANAGER : MonoBehaviour
     #endregion
 
     #region Painel Selecionado
+
+    public void negateButtonEqualsClose()
+    {
+        selectedOBJ_negateAction_BTN.onClick.RemoveAllListeners();
+        selectedOBJ_negateAction_BTN.onClick.AddListener(CloseSelectedPainel);
+    }
+    public void negateButtonEqualsCancel()
+    {
+        selectedOBJ_negateAction_BTN.onClick.RemoveAllListeners();
+        selectedOBJ_negateAction_BTN.onClick.AddListener(CancelMecDef);
+    }
+    public void negateButtonEqualsCancelMovement()
+    {
+        selectedOBJ_negateAction_BTN.onClick.RemoveAllListeners();
+        selectedOBJ_negateAction_BTN.onClick.AddListener(CancelarMovimentoMecDef);
+    }
+    private void CancelMecDef()
+    {
+        selected_MecDefOBJ.Cancelar();
+        SelectedPainel_STATE(false);
+    }
+
+    private void CancelarMovimentoMecDef()
+    {
+        selected_MecDefOBJ.CancelarMovimento();
+        selected_MecDefOBJ.DeSelect();
+        SelectedPainel_STATE(false);
+    }
+
+    public void CloseSelectedPainel()
+    {
+        selectedPAINEL_active = false;
+        selected_PAINEL.SetActive(false);
+        actionSelected_PAINEL.SetActive(false);
+        selected_MecDefOBJ.DeSelect();
+    }
     public void SelectedPainel_STATE(bool value)
     {
         selectedPAINEL_active = value;
         selected_PAINEL.SetActive(value); 
         actionSelected_PAINEL.SetActive(false);
+        negateButtonEqualsClose();
     }
     public void SelectedPainel_STATE()
     {
         selectedPAINEL_active = !selectedPAINEL_active;
         selected_PAINEL.SetActive(selectedPAINEL_active);
         actionSelected_PAINEL.SetActive(false);
+        negateButtonEqualsClose();
     }
+
     public void SelectedPainel_STATE(MEC_DEF_OBJ _mecDefObj)
     {
+        actionSelected_PAINEL.SetActive(false);
+        selectedOBJ_confirmAction_BTN.interactable = true;
+        negateButtonEqualsClose();
+
         if (selected_MecDefOBJ != _mecDefObj)
             selectedPAINEL_active = true;
         else
@@ -106,8 +150,7 @@ public class CANVAS_MANAGER : MonoBehaviour
 
         selected_MecDefOBJ = _mecDefObj;
 
-        selected_PAINEL.SetActive(selectedPAINEL_active);
-        actionSelected_PAINEL.SetActive(false);
+        selected_PAINEL.SetActive(selectedPAINEL_active);        
 
         SelectedPainel_ChangeInfo();
     }
@@ -136,14 +179,26 @@ public class CANVAS_MANAGER : MonoBehaviour
     }
     public void SelectedPainel_Move()
     {
-        selectedOBJ_confirmAction_BTN.interactable = true;
+        selectedOBJ_cost = 10;
 
-        action_TXT.text = $"Move?";
-        selectedOBJ_cost = 25;
-        selectedOBJ_cost_TXT.text = "Cost " + selectedOBJ_cost.ToString();
-        selectedOBJ_confirmAction_BTN.onClick.RemoveAllListeners();
-        selectedOBJ_confirmAction_BTN.onClick.AddListener(AtivarMovimentacao);
-        SelectedPainel_ActionPainel();
+        if (GAME_MANAGER.Instance.Coins > selectedOBJ_cost)
+        {
+            selectedOBJ_confirmAction_BTN.interactable = true;
+
+            action_TXT.text = $"Move?";            
+            selectedOBJ_cost_TXT.text = "Cost " + selectedOBJ_cost.ToString();
+            selectedOBJ_confirmAction_BTN.onClick.RemoveAllListeners();
+            selectedOBJ_confirmAction_BTN.onClick.AddListener(AtivarMovimentacao);
+            SelectedPainel_ActionPainel();
+        }
+        else
+        {
+            selectedOBJ_confirmAction_BTN.interactable = false;
+
+            action_TXT.text = $"Not enough Bolts";
+            selectedOBJ_cost_TXT.text = "Cost " + selectedOBJ_cost.ToString();
+        }
+        
     }
     public void SelectedPainel_Upgrade()
     {
@@ -162,13 +217,25 @@ public class CANVAS_MANAGER : MonoBehaviour
         }
         else
         {
-            selectedOBJ_confirmAction_BTN.interactable = true;
-
-            action_TXT.text = $"Upgrade?";
             selectedOBJ_cost = (int)(selected_MecDefOBJ.MecDef_Serial.cost);
-            selectedOBJ_cost_TXT.text = "Cost " + selectedOBJ_cost.ToString();
-            selectedOBJ_confirmAction_BTN.onClick.RemoveAllListeners();
-            selectedOBJ_confirmAction_BTN.onClick.AddListener(Upgrade);            
+
+            if (GAME_MANAGER.Instance.Coins > selectedOBJ_cost)
+            {
+                selectedOBJ_confirmAction_BTN.interactable = true;
+
+                action_TXT.text = $"Upgrade?";
+                selectedOBJ_cost_TXT.text = "Cost " + selectedOBJ_cost.ToString();
+                selectedOBJ_confirmAction_BTN.onClick.RemoveAllListeners();
+                selectedOBJ_confirmAction_BTN.onClick.AddListener(Upgrade);
+            }
+            else{
+                selectedOBJ_confirmAction_BTN.interactable = false;
+
+                action_TXT.text = $"Not enough Bolts";
+                selectedOBJ_cost_TXT.text = "Cost " + selectedOBJ_cost.ToString();
+            }
+
+         
         }
 
         SelectedPainel_ActionPainel();
@@ -185,7 +252,6 @@ public class CANVAS_MANAGER : MonoBehaviour
                 return GAME_MANAGER.Instance.SlowLV;
             case TipoDefesa.disparoLinear:
                 return GAME_MANAGER.Instance.TorretaLV;
-                break;
             case TipoDefesa.trapDeDano:
                 return GAME_MANAGER.Instance.TrapLV;
         }
@@ -203,11 +269,12 @@ public class CANVAS_MANAGER : MonoBehaviour
         selected_MecDefOBJ.AtivarMovimentacao(true);
         MEC_DEF_MANAGER.Instance.AtivarPainelDosMecanismos(false);
         SelectedPainel_STATE(false);
+        negateButtonEqualsCancelMovement();
     }
     public void Upgrade()
     {
         SelectedPainel_STATE(false);
-        selected_MecDefOBJ.Upgrade();
+        selected_MecDefOBJ.Upgrade(selectedOBJ_cost);
     }
     public void AtivaPainelPosicionar()
     {
@@ -216,7 +283,7 @@ public class CANVAS_MANAGER : MonoBehaviour
         action_TXT.text = $"Place it here?";
         selectedOBJ_cost_TXT.text = "";
 
-        selected_MecDefOBJ.AtivarMovimentacao(true);
+        //selected_MecDefOBJ.AtivarMovimentacao(true);
 
         selectedOBJ_confirmAction_BTN.onClick.RemoveAllListeners();
         selectedOBJ_confirmAction_BTN.onClick.AddListener(Posicionar);

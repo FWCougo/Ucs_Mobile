@@ -142,10 +142,10 @@ TextureImporter:
       name: Turret__Head_Fix_0
       rect:
         serializedVersion: 2
-        x: 86
-        y: 251
-        width: 226
-        height: 104
+        x: 81
+        y: 248
+        width: 235
+        height: 114
       alignment: 9
       pivot: {x: 0.757762, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
