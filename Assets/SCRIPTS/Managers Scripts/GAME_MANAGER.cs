@@ -352,7 +352,7 @@ public class GAME_MANAGER : MonoBehaviour
 
         casa = FindFirstObjectByType<CASA>();
 
-        int _HpDaCasa = ((int)casa.HP/(int)casa.MaxHP)*100;
+        int _HpDaCasa = (int)((casa.HP/casa.MaxHP)*100);
 
         CANVAS_MANAGER.Instance.SetarDinheiroGasto_TXT(coinsSpent);
         CANVAS_MANAGER.Instance.SetarHPCasa_TXT(_HpDaCasa);
@@ -393,7 +393,7 @@ public class GAME_MANAGER : MonoBehaviour
             _pontuacaoTotal *= 0.6f;
         }
 
-        return _pontuacaoTotal *= ((int)casa.HP / (int)casa.MaxHP);
+        return _pontuacaoTotal *= (casa.HP / casa.MaxHP);
 
     }
 
