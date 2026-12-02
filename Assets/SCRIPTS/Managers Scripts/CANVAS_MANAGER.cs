@@ -57,6 +57,7 @@ public class CANVAS_MANAGER : MonoBehaviour
         AtivarBG(true);
         SelectedPainel_STATE(false);
         ActivateLevelButtons();
+        TrocarParafusoTxt();
     }
 
     #region PainelVitoria
@@ -181,7 +182,7 @@ public class CANVAS_MANAGER : MonoBehaviour
     {
         selectedOBJ_cost = 10;
 
-        if (GAME_MANAGER.Instance.Coins > selectedOBJ_cost)
+        if (GAME_MANAGER.Instance.Coins >= selectedOBJ_cost)
         {
             selectedOBJ_confirmAction_BTN.interactable = true;
 
@@ -219,7 +220,7 @@ public class CANVAS_MANAGER : MonoBehaviour
         {
             selectedOBJ_cost = (int)(selected_MecDefOBJ.MecDef_Serial.cost);
 
-            if (GAME_MANAGER.Instance.Coins > selectedOBJ_cost)
+            if (GAME_MANAGER.Instance.Coins >= selectedOBJ_cost)
             {
                 selectedOBJ_confirmAction_BTN.interactable = true;
 

@@ -72,16 +72,22 @@ public class MEC_DEF_UI : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDr
 
     public void Ativar()
     {
-        canvasGroup.blocksRaycasts = true;
-        canvasGroup.interactable = true;
-        canvasGroup.alpha = 1;
+        if (canvasGroup != null)
+        {
+            canvasGroup.blocksRaycasts = true;
+            canvasGroup.interactable = true;
+            canvasGroup.alpha = 1;
+        }
     }
 
     public void Desativar()
     {
-        canvasGroup.blocksRaycasts=false;
-        canvasGroup.interactable = false;
-        canvasGroup.alpha = 0.25f;
+        if (canvasGroup != null)
+        {
+            canvasGroup.blocksRaycasts = false;
+            canvasGroup.interactable = false;
+            canvasGroup.alpha = 0.25f;
+        }
     }
 
     void UpdateCostUI()

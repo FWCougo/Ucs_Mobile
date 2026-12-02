@@ -154,16 +154,15 @@ public class GAME_MANAGER : MonoBehaviour
             Instance = this;
         else 
             Destroy(gameObject);
-
-
-        CarregarUpgrades();
-        CarregarLevel();
-        CarregarMoedas();
-        CarregarParafusos();
     }
 
     private void Start()
     {
+        CarregarUpgrades();
+        CarregarLevel();
+        CarregarMoedas();
+        CarregarParafusos();
+
         parafuso_GO.SetActive(true);
         UpdateCoinTXT();
     }
